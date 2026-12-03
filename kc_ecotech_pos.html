@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KC에코텍 POS v2.12</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap');
+:root{--navy:#102C4A;--navy2:#173F64;--blue:#155B91;--ink:#263E55;--text:#435466;--mute:#6F8091;--bg:#F3F6FA;--line:#DCE5EE;--white:#fff;--danger:#B63B48;--soft:#EAF1F8}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'Nanum Gothic','Malgun Gothic',sans-serif;font-size:13px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--navy);color:#E7F2FF;position:sticky;top:0;height:100vh;padding:26px 12px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 12px 26px;min-height:70px}.logo{width:40px;height:40px;border:1px solid #65829A;border-radius:6px;display:grid;place-items:center;background:white;color:var(--navy);font-weight:800;overflow:hidden;flex:none}.logo img{width:100%;height:100%;object-fit:contain}.brand b{font-size:18px;letter-spacing:-.8px;white-space:nowrap}.nav{display:flex;flex-direction:column;gap:5px}.nav button{width:100%;border:0;text-align:left;background:transparent;color:#C6D7E8;padding:12px 16px;border-radius:7px;font-weight:700;white-space:nowrap}.nav button:hover,.nav button.active{background:#27557B;color:white}.sidebottom{margin-top:auto;padding:12px 15px;color:#B2C8DA}.sidebottom button{background:transparent;color:inherit;border:1px solid #6483A0;padding:8px 10px;border-radius:7px;width:100%}.main{min-width:0;padding:26px clamp(14px,2.8vw,42px) 50px;max-width:1900px;width:100%}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.top h1{margin:0;color:var(--navy);font-size:23px;letter-spacing:-1px}.panel,.stat{background:white;border:1px solid var(--line);border-radius:9px}.panel{margin-bottom:16px;padding:20px}.panelhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}.panelhead h2{margin:0;color:var(--ink);font-size:16px}.actions,.filters,.btnrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.btn{background:#fff;border:1px solid #BACBDC;padding:9px 13px;border-radius:6px;font-weight:700;color:var(--navy);white-space:nowrap}.btn:hover{background:#F0F5F9}.btn.primary{background:var(--navy);color:white;border-color:var(--navy)}.btn.primary:hover{background:var(--navy2)}.btn.danger{color:var(--danger);border-color:#EACBD0}.btn.sm{padding:6px 9px;font-size:12px}.filters{margin-bottom:14px}.filters input,.filters select,.input{background:white;border:1px solid #CBD8E4;border-radius:6px;padding:9px 11px;outline:0;min-width:0}.filters input:focus,.filters select:focus,.input:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 2px #DCEAF6}.filters .search{flex:1;min-width:150px}.filters input[type=date]{width:146px}.scroll{overflow:auto;border:1px solid var(--line);border-radius:7px}.data{border-collapse:collapse;width:100%;min-width:700px;white-space:nowrap;font-size:12px}.data th{background:#EFF3F7;color:var(--ink);text-align:left;padding:12px;border-bottom:1px solid var(--line)}.data td{padding:12px;border-bottom:1px solid #EBF0F5;max-width:300px;overflow:hidden;text-overflow:ellipsis}.data tbody tr{cursor:default}.data tbody tr:hover{background:#F3F7FB}.data tbody tr:last-child td{border-bottom:0}.empty{text-align:center;color:var(--mute);padding:30px!important}.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}.muted{color:var(--mute)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{padding:19px}.stat span{display:block;color:var(--mute);margin-bottom:14px}.stat strong{font-size:25px;color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-weight:700;color:var(--ink)}.field input,.field textarea,.field select{width:100%;background:white;border:1px solid #CBD8E4;border-radius:6px;padding:10px;outline:0;min-width:0}.field textarea{min-height:90px;resize:vertical}.field.wide{grid-column:1/-1}.field.double{grid-column:span 2}.hint{color:var(--mute);line-height:1.7}.sectionlabel{font-weight:800;color:var(--navy);padding:14px 0 10px;font-size:14px}.modalcover{position:fixed;inset:0;background:#102C4AB8;z-index:100;padding:4vh 12px;overflow:auto;display:flex;align-items:flex-start;justify-content:center}.modal{width:min(950px,100%);background:white;padding:22px;border-radius:9px;box-shadow:0 18px 55px #04172F55}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:19px}.modalhead h2{margin:0;color:var(--navy);font-size:19px}.modalfoot{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:20px;padding-top:17px}.x{border:1px solid var(--line);background:white;border-radius:5px;padding:7px 11px;font-size:18px}.notice{background:#EDF3F8;border-left:3px solid var(--blue);padding:13px;line-height:1.8;margin-bottom:15px}.error{color:var(--danger)}.tag{display:inline-block;background:#E7EEF6;color:var(--navy);padding:5px 7px;border-radius:5px}.checks{display:flex;flex-wrap:wrap;gap:9px}.checks label{border:1px solid var(--line);border-radius:5px;padding:7px 10px;display:flex;gap:5px;align-items:center}.filelist{display:flex;flex-wrap:wrap;gap:7px;padding:8px 0}.viewgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.viewgrid>div{padding:12px;background:#F3F6FA;border-radius:6px;min-width:0;overflow-wrap:anywhere}.viewgrid b{display:block;color:var(--navy);margin-bottom:6px}.mobileNav{display:none}.toast{position:fixed;bottom:24px;right:20px;background:var(--navy);color:white;padding:13px 19px;border-radius:7px;z-index:200;box-shadow:0 8px 25px #1233;max-width:360px}.preview{max-height:280px;overflow:auto;margin-top:12px}.right{text-align:right}.nowrap{white-space:nowrap}.badge{padding:5px 8px;background:#E8F0F7;border-radius:4px}.sep{border:0;border-top:1px solid var(--line);margin:18px 0}.hidden{display:none!important}@media(max-width:1050px){.app{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:18px 9px}.brand b{font-size:15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.app{display:block}.sidebar{position:static;height:auto;padding:12px 14px}.brand{padding:0;min-height:45px}.brand b{font-size:17px}.sidebar .nav,.sidebottom{display:none}.mobileNav{display:flex;overflow-x:auto;gap:6px;background:#fff;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.mobileNav button{flex:none;background:white;border:1px solid var(--line);border-radius:5px;padding:8px 11px;white-space:nowrap}.mobileNav button.active{background:var(--navy);color:white;border-color:var(--navy)}.main{padding:18px 12px 40px}.top h1{font-size:19px}.panel{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.field.double{grid-column:1/-1}.stat{padding:14px}.stat strong{font-size:21px}.modal{padding:15px}.viewgrid{grid-template-columns:1fr}}@media(max-width:430px){.grid,.stats{grid-template-columns:1fr 1fr}.grid .field{grid-column:1/-1}.grid .field.half{grid-column:span 1}.filters input[type=date]{width:calc(50% - 4px)}.top .muted{display:none}}
+
+details.company-fold > summary{list-style:none;cursor:pointer;display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:6px;font-weight:700;color:var(--navy)}details.company-fold > summary::-webkit-details-marker{display:none}details.company-fold[open] > summary{background:#EAF1F8}.roster-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:7px;margin-top:9px}.roster-options label{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:5px;cursor:pointer}.roster-options label:has(input:checked){background:#EAF1F8;border-color:#155B91}.employee-table{margin-top:12px}
+/* 작업일지 전용 문서형 양식 */
+.journal-form{display:grid;gap:16px}.journal-form .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.journal-personnel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.journal-form .field input,.journal-form .field textarea,.journal-form .field select{font-size:13px}.journal-paper{border:2px solid #203A56;background:#fff;color:#263746;padding:18px;max-width:980px;margin:auto}.journal-paper h2{text-align:center;font-size:22px;margin:0 0 15px}.journal-paper table{border-collapse:collapse;width:100%;table-layout:fixed}.journal-paper td,.journal-paper th{border:1px solid #61778A;padding:10px 9px;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:top}.journal-paper th{background:#F0F3F7;color:#102C4A;width:145px;text-align:left}.journal-paper .signcells{display:flex;gap:24px;justify-content:flex-end}.journal-paper .signitem{text-align:center;width:115px}.journal-paper .signitem img{max-width:100px;max-height:66px;object-fit:contain}.journal-paper .longtext{min-height:110px;white-space:pre-wrap}.journal-paper .names{line-height:2.3}.journal-paper .name-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.journal-paper .name-box{min-height:33px;border:1px solid #BAC6D2;padding:6px 4px;text-align:center;font-size:12px}.journal-paper .name-box small{display:block;color:#778798;font-size:9px;text-align:left}.journal-paper .name-box span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.signature-preview{width:110px;min-height:75px;display:grid;place-items:center;border:1px solid var(--line);background:#fff}.signature-preview img{max-height:74px;max-width:108px;object-fit:contain}
+@media(max-width:720px){.journal-form .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journal-personnel{grid-template-columns:repeat(3,minmax(0,1fr))}.journal-paper{padding:9px}.journal-paper th{width:90px}.journal-paper td,.journal-paper th{padding:7px 5px}}
+@media(max-width:430px){.journal-personnel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.journal-paper{border:0;padding:0}.journal-paper td,.journal-paper th{border:1px solid #444}}
+
+/* v2.6.4 작업일지 일반근무 20명 자동 설정; v2.6.3 간결화: 한 줄 근무자 입력, 문서 내 이름 나열, 분리된 확인 서명란 */
+.journal-personnel{display:block}.journal-personnel .field{width:100%;max-width:none}
+.journal-personnel input.journal-person{width:100%;min-height:40px;padding:9px 12px;white-space:nowrap}
+.journal-paper .journal-names-line{line-height:1.65;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;padding:12px 10px}
+.journal-paper .signcells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;justify-content:stretch;width:100%;max-width:380px;margin-left:auto;border:1px solid #61778A}
+.journal-paper .signitem{width:auto;min-width:0;text-align:center;display:flex;flex-direction:column}
+.journal-paper .signitem+.signitem{border-left:1px solid #61778A}
+.journal-paper .signitem>b{display:block;font-size:12px;padding:7px 4px;background:#F0F3F7;border-bottom:1px solid #61778A}
+.journal-paper .sign-area{height:78px;display:flex;align-items:center;justify-content:center;padding:4px}
+.journal-paper .sign-area img{max-height:68px;max-width:100%;object-fit:contain}
+@media(max-width:430px){.journal-paper .signcells{max-width:100%}.journal-paper .signitem>b{font-size:10px}}
+
+/* v2.7.0 주간근무 출결 관리 */
+.attendance-summary{padding:10px 12px;background:#EDF3F8;border:1px solid #DCE5EE;border-radius:6px;margin:2px 0 12px;font-weight:700;color:#102C4A}
+.attendance-head,.attendance-row{display:grid;grid-template-columns:minmax(100px,1fr) 110px minmax(190px,2.4fr) 64px;gap:8px;align-items:center;margin-bottom:7px}
+.attendance-head{color:#6F8091;font-size:12px}
+.attendance-row input,.attendance-row select{width:100%;min-width:0;padding:10px;border:1px solid #CBD8E4;border-radius:6px;background:white}
+.attendance-print-separator{border-top:1px solid #E1E6ED;margin:6px 0}
+@media(max-width:600px){.attendance-head{display:none}.attendance-row{grid-template-columns:minmax(0,1fr) 95px 52px}.attendance-row .attendance-reason{grid-column:1/-1;grid-row:2}.attendance-row button{grid-column:3;grid-row:1}}
+.time-total{padding:11px 12px;border:1px solid #DCE5EE;border-radius:6px;background:#F3F6FA;color:#102C4A;font-weight:700;min-height:40px}</style></head><body><div class="app"><aside class="sidebar"><div class="brand"><div class="logo" id="logoMark">KC</div><b>KC에코텍</b></div><nav class="nav" id="sideNav"></nav><div class="sidebottom"><button id="backupQuick">백업</button></div></aside><div><nav id="mobileNav" class="mobileNav"></nav><main class="main"><div class="top"><h1 id="pageTitle">현황</h1><span class="muted" id="topDate"></span></div><div id="view"></div></main></div></div><div id="modalRoot"></div><div id="toastRoot"></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+'use strict';
+const SIZES=['10A','15A','20A','25A','32A','40A','50A','100A','125A','150A','200A','250A','300A','350A','400A','450A','500A'];
+let registeredEmployees=[];
+const MENUS=[['home','현황'],['inbound','티뽑기 입고'],['cleaning','세정'],['outbound','출고'],['stock','티뽑기 재고'],['processing','가공작업'],['journal','작업일지'],['settings','설정']];
+const DBNAME='kc_ecotech_pos_v2', DBVERSION=1, PAGE=30;
+let db, page='home', currentFilters={}, pageIndex=0, selectedIds=new Set(), fileDraft=[], currentImport=[], currentImportName='', detailPage=0, displayObjectURLs=[];
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>Number(v||0).toLocaleString('ko-KR');
+const id=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+'_'+Math.random().toString(36).slice(2);
+const today=()=>new Date().toLocaleDateString('sv-SE');
+const now=()=>new Date().toISOString();
+const opts=(items,selected='',placeholder='선택')=>`<option value="">${esc(placeholder)}</option>`+items.map(x=>`<option value="${esc(x)}" ${String(x)===String(selected)?'selected':''}>${esc(x)}</option>`).join('');
+const input=(name,label,val='',type='text',more='')=>`<div class="field"><label for="f_${name}">${esc(label)}</label><input id="f_${name}" name="${name}" type="${type}" value="${esc(val)}" ${more}></div>`;
+const select=(name,label,items,val='',placeholder='선택')=>`<div class="field"><label for="f_${name}">${esc(label)}</label><select id="f_${name}" name="${name}">${opts(items,val,placeholder)}</select></div>`;
+const area=(name,label,val='')=>`<div class="field wide"><label for="f_${name}">${esc(label)}</label><textarea id="f_${name}" name="${name}">${esc(val)}</textarea></div>`;
+const fileInput=(text='파일 첨부')=>`<div class="field wide"><label>${esc(text)} (PDF, JPG, PNG)</label><input type="file" name="files" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><div class="filelist" id="existingFiles"></div></div>`;
+const number=(name,label,val='',more='')=>input(name,label,val,'number',`min="0" step="any" ${more}`);
+function toast(msg){const el=document.createElement('div');el.className='toast';el.textContent=msg;$('#toastRoot').append(el);setTimeout(()=>el.remove(),3500)}
+function req(r){return new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DBNAME,DBVERSION);r.onupgradeneeded=()=>{const d=r.result;for(const type of ['inbound','outbound','cleaning','processing','journal','overtime','holiday']){let s=d.createObjectStore(type,{keyPath:'id'});s.createIndex('date','date');s.createIndex('company','company');s.createIndex('updatedAt','updatedAt')}const l=d.createObjectStore('lots',{keyPath:'id'});for(const key of ['company','size','material','date','owner'])l.createIndex(key,key);d.createObjectStore('files',{keyPath:'id'});d.createObjectStore('settings',{keyPath:'key'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function store(name,mode='readonly'){return db.transaction(name,mode).objectStore(name)}
+async function get(name,key){return await req(store(name).get(key))}
+async function all(name){return await req(store(name).getAll())}
+async function put(name,v){return await req(store(name,'readwrite').put(v))}
+async function del(name,k){return await req(store(name,'readwrite').delete(k))}
+async function count(name){return await req(store(name).count())}
+function doneTx(t){return new Promise((resolve,reject)=>{t.oncomplete=()=>resolve();t.onabort=()=>reject(t.error||new Error('저장 중 오류'));t.onerror=()=>reject(t.error||new Error('저장 중 오류'))})}
+function dateRange(){const from=$('#fltFrom')?.value||'',to=$('#fltTo')?.value||'';if(from&&to&&from>to)throw Error('시작일이 종료일보다 늦습니다.');return {from,to}}
+function filterValues(){const {from,to}=dateRange();return {from,to,company:($('#fltCompany')?.value||'').trim(),size:$('#fltSize')?.value||'',material:$('#fltMaterial')?.value||'',q:($('#fltSearch')?.value||'').trim().toLowerCase()}}
+function matches(row,f){if(f.from&&row.date<f.from)return false;if(f.to&&row.date>f.to)return false;if(f.company&&!String(row.company||'').toLowerCase().includes(f.company.toLowerCase()))return false;if(f.size&&row.size!==f.size)return false;if(f.material&&row.material!==f.material)return false;if(f.q&&!Object.values(row).some(v=>['string','number'].includes(typeof v)&&String(v).toLowerCase().includes(f.q))&&!row.details?.some(cols=>cols.some(c=>String(c).toLowerCase().includes(f.q))))return false;return true}
+async function queryStore(name,f={},offset=0,limit=PAGE){return new Promise((resolve,reject)=>{const t=db.transaction(name,'readonly');const source=t.objectStore(name).index('date');let range=null;if(f.from||f.to)range=IDBKeyRange.bound(f.from||'0000-01-01',f.to||'9999-12-31');const r=source.openCursor(range,'prev');const rows=[];let matched=0,hasMore=false;r.onsuccess=()=>{const c=r.result;if(!c)return resolve({rows,hasMore});if(matches(c.value,f)){if(matched>=offset){if(rows.length<limit)rows.push(c.value);else{hasMore=true;return resolve({rows,hasMore})}}matched++}c.continue()};r.onerror=()=>reject(r.error)})}
+function navTo(next){page=next;pageIndex=0;selectedIds.clear();currentFilters={};render()}
+function renderNav(){for(const target of ['#sideNav','#mobileNav'])$(target).innerHTML=MENUS.map(([k,t])=>`<button type="button" class="${page===k?'active':''}" data-nav="${k}">| ${t}</button>`).join('')}
+function pageHeader(title,actions=''){return `<div class="panelhead"><h2>| ${esc(title)}</h2><div class="actions">${actions}</div></div>`}
+function controls(title){const hasSize=['inbound','outbound','stock','processing'].includes(page);const hasMaterial=hasSize;return `<section class="panel">${pageHeader(title,page==='stock'?'':page==='cleaning'?`<button class="btn primary" data-new="cleaning">목록 붙여넣기 등록</button>`:`<button class="btn primary" data-new="${page}">등록</button>`)}<div class="filters"><input id="fltFrom" type="date" aria-label="시작일" value="${esc(currentFilters.from||'')}"><input id="fltTo" type="date" aria-label="종료일" value="${esc(currentFilters.to||'')}"><input id="fltCompany" placeholder="업체 검색" value="${esc(currentFilters.company||'')}">${hasSize?`<select id="fltSize" aria-label="사이즈">${opts(SIZES,currentFilters.size||'','전체 사이즈')}</select>`:''}${hasMaterial?`<select id="fltMaterial" aria-label="재질">${opts(['AP','BARE',...OTHER_MATERIALS],currentFilters.material||'','전체 재질')}</select>`:''}<input id="fltSearch" class="search" placeholder="전체 내용 검색" value="${esc(currentFilters.q||'')}"><button class="btn primary" data-action="search">조회</button><button class="btn" data-action="reset">초기화</button></div><div class="actions" style="margin-bottom:13px"><button class="btn" data-action="csv">엑셀용 CSV</button><button class="btn" data-action="xlsx">엑셀 XLSX</button>${['inbound','cleaning','outbound'].includes(page)?`<label for="exportPeriod" class="muted">날짜 구분</label><select class="input" id="exportPeriod" aria-label="엑셀 날짜별 구분"><option value="day">일별</option><option value="month">월별</option><option value="year">연별</option></select><button class="btn primary" data-action="dateXlsx">날짜별 엑셀 다운로드</button>`:''}<button class="btn" data-action="print">인쇄</button><button class="btn" data-action="checked">선택 인쇄</button></div><div id="tableArea"></div></section>`}
+const OTHER_MATERIALS=[];
+const CONFIG={inbound:{title:'티뽑기 입고',headers:[['date','입고일'],['company','업체'],['owner','소유구분'],['size','사이즈'],['material','재질'],['qty','입고수량'],['balance','잔고'],['certNo','성적서번호']]},cleaning:{title:'세정',headers:[['date','세정일'],['company','세정업체'],['content','세정내용'],['detailCount','세부항목'],['detailQty','총수량(EA)']]},outbound:{title:'출고',headers:[['date','출고일'],['company','업체'],['size','사이즈'],['material','재질'],['qty','수량(EA)'],['unitPrice','단가'],['certNo','성적서번호'],['detailCount','세부항목']]},processing:{title:'가공작업',headers:[['date','작업일'],['company','업체'],['type','작업구분'],['size','사이즈·규격'],['material','재질'],['qty','수량'],['status','진행상태']]},journal:{title:'작업일지',headers:[['date','작업일'],['workType','야근/특근'],['workerCount','실제 근무인원'],['totalStaff','총인원'],['hoursTotal','근무시간'],['content','금일 작업 사항']]},overtime:{title:'야근',headers:[['date','근무일'],['worker','근무자'],['workerCount','근무자 수'],['hours','근무시간'],['content','작업내용']]},holiday:{title:'특근',headers:[['date','근무일'],['worker','근무자'],['workerCount','근무자 수'],['hours','근무시간'],['content','작업내용']]},stock:{title:'티뽑기 재고',headers:[['date','입고일'],['company','업체'],['owner','소유구분'],['size','사이즈'],['material','재질'],['certNo','성적서번호'],['qty','입고수량'],['balance','잔고']]}};
+function cellValue(row,key){if(key==='detailCount')return row.details?.length||0;if(key==='detailQty')return fmt((row.details||[]).reduce((sum,r)=>sum+(Number(r[5])||0),0));if(key==='balance'&&page==='inbound')return row._balance??'—';if(['qty','balance','unitPrice'].includes(key))return fmt(row[key]);return row[key]??''}
+function rowHTML(row,headers){return `<tr><td><input class="rowcheck" data-id="${esc(row.id)}" type="checkbox" ${selectedIds.has(row.id)?'checked':''} aria-label="행 선택"></td>${headers.map(([k])=>`<td title="${esc(cellValue(row,k))}">${esc(cellValue(row,k))}</td>`).join('')}<td><button class="btn sm" data-detail="${esc(row.id)}">보기</button></td></tr>`}
+async function tableRender(){const cfg=CONFIG[page];if(!cfg)return;const f=currentFilters;let {rows,hasMore}=await queryStore(page==='stock'?'lots':page,f,pageIndex*PAGE,PAGE);if(page==='inbound'){const lots=await Promise.all(rows.map(x=>get('lots',x.id)));rows=rows.map((x,i)=>({...x,_balance:lots[i]?.balance??0}))}const heads=cfg.headers;const target=$('#tableArea');if(!target)return;target.innerHTML=`<div class="scroll"><table class="data"><thead><tr><th><input id="checkAll" type="checkbox" aria-label="전체 선택"></th>${heads.map(([,t])=>`<th>${esc(t)}</th>`).join('')}<th>조회</th></tr></thead><tbody>${rows.length?rows.map(x=>rowHTML(x,heads)).join(''):`<tr><td colspan="${heads.length+2}" class="empty">조회 결과가 없습니다.</td></tr>`}</tbody></table></div><div class="foot"><span>${pageIndex+1}페이지 · ${fmt(rows.length)}건 표시 · 상세는 보기 버튼으로 확인</span><div class="btnrow"><button class="btn sm" data-action="prev" ${pageIndex===0?'disabled':''}>이전</button><button class="btn sm" data-action="next" ${!hasMore?'disabled':''}>다음</button></div></div>`}
+async function home(){const [inb,out,clean,proc]=await Promise.all(['inbound','outbound','cleaning','processing'].map(count));const lots=await all('lots');const total=lots.reduce((s,r)=>s+Number(r.balance||0),0);$('#view').innerHTML=`<div class="stats"><div class="stat"><span>입고 내역</span><strong>${fmt(inb)}</strong></div><div class="stat"><span>출고 내역</span><strong>${fmt(out)}</strong></div><div class="stat"><span>잔고(EA)</span><strong>${fmt(total)}</strong></div><div class="stat"><span>세정 / 가공</span><strong>${fmt(clean+proc)}</strong></div></div><section class="panel">${pageHeader('빠른 등록')}<div class="actions">${[['inbound','입고'],['cleaning','세정'],['outbound','출고'],['processing','가공작업'],['journal','작업일지']].map(([p,t])=>`<button class="btn" data-new="${p}">| ${t}</button>`).join('')}</div></section><section class="panel">${pageHeader('최근 입고')}<div id="homeRecent"></div></section>`;const recent=await queryStore('inbound',{},0,8);$('#homeRecent').innerHTML=`<div class="scroll"><table class="data"><thead><tr><th>날짜</th><th>업체</th><th>사이즈</th><th>재질</th><th>수량</th><th>조회</th></tr></thead><tbody>${recent.rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.company)}</td><td>${esc(r.size)}</td><td>${esc(r.material)}</td><td>${fmt(r.qty)}</td><td><button class="btn sm" data-home-in="${esc(r.id)}">보기</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">입고 내역이 없습니다.</td></tr>'}</tbody></table></div>`}
+async function render(){renderNav();$('#pageTitle').textContent=MENUS.find(x=>x[0]===page)[1];$('#topDate').textContent=today();if(page==='home')return home();if(page==='settings')return settingsPage();$('#view').innerHTML=controls(CONFIG[page].title);await tableRender()}
+function modal(title,html,footer=''){document.body.style.overflow='hidden';$('#modalRoot').innerHTML=`<div class="modalcover" id="cover"><div class="modal" role="dialog" aria-modal="true"><div class="modalhead"><h2>| ${esc(title)}</h2><button class="x" data-action="close" aria-label="닫기">×</button></div>${html}${footer?`<div class="modalfoot">${footer}</div>`:''}</div></div>`}
+function closeModal(){for(const u of displayObjectURLs)URL.revokeObjectURL(u);displayObjectURLs=[];$('#modalRoot').innerHTML='';document.body.style.overflow='';fileDraft=[];currentImport=[]}
+function formFooter(type,existing){return `<button class="btn" data-action="close">취소</button>${existing?`<button class="btn danger" data-delete="${type}:${esc(existing.id)}">삭제</button>`:''}<button class="btn primary" type="submit" form="entryForm">저장</button>`}
+const companyInput=(v='')=>input('company','업체',v,'text','required list="companyList"')+`<datalist id="companyList"></datalist>`;
+function journalDuration(start,end){
+ if(!/^\d{2}:\d{2}$/.test(start||'')||!/^\d{2}:\d{2}$/.test(end||''))return null;
+ const [sh,sm]=start.split(':').map(Number),[eh,em]=end.split(':').map(Number);
+ const a=sh*60+sm,b=eh*60+em;if(a===b)return null;
+ return ((b-a+1440)%1440)/60;
+}
+// 일반근무: 선택한 시작·종료 사이의 총 시간에서 점심시간 1시간을 자동 공제합니다.
+// 야근·특근은 별도 공제 없이 선택한 시간 그대로 계산합니다.
+function journalNetDuration(start,end,type){
+ const gross=journalDuration(start,end);
+ if(gross===null)return null;
+ return (type||'일반')==='일반'?Math.max(0,gross-1):gross;
+}
+function journalHours(value){if(value===null)return '시간 선택 필요';return Number.isInteger(value)?`${value}시간`:`${Number(value.toFixed(2))}시간`}
+
+// 일반근무 인원 관리: 기본 20명. 결근·연차는 당일 근무인원에서 제외,
+// 반차는 출근 인원에 포함하되 환산 근무인원에서 0.5명으로 계산한다.
+const ABSENCE_TYPES=['결근','연차','반차'];
+function attendanceEntries(r){return Array.isArray(r.attendance)?r.attendance.filter(x=>x&&ABSENCE_TYPES.includes(x.type)):[]}
+function attendanceStats(entries){
+ const result={absent:0,annual:0,half:0};
+ for(const row of entries){if(row.type==='결근')result.absent++;if(row.type==='연차')result.annual++;if(row.type==='반차')result.half++;}
+ return {...result,present:20-result.absent-result.annual,equivalent:20-result.absent-result.annual-result.half*.5};
+}
+function attendanceRow(row={}){
+ const chosen=ABSENCE_TYPES.includes(row.type)?row.type:'결근';
+ return `<div class="attendance-row"><input class="attendance-name" aria-label="근무자 이름" list="employeeNameOptions" placeholder="등록 직원 선택" value="${esc(row.name||'')}" maxlength="60"><select class="attendance-type" aria-label="근무 구분">${ABSENCE_TYPES.map(v=>`<option value="${v}" ${chosen===v?'selected':''}>${v}</option>`).join('')}</select><input class="attendance-reason" aria-label="사유" placeholder="결근·연차·반차 사유" value="${esc(row.reason||'')}" maxlength="350"><button type="button" class="btn sm" data-action="removeAttendance">삭제</button></div>`;
+}
+function attendanceForm(r={}){
+ const items=attendanceEntries(r);
+ return `<div id="journalAttendanceSection"><div class="sectionlabel">| 주간근무 출결 (기준 20명)</div>
+ <div class="attendance-summary" id="attendanceSummary">전원 20명 · 실제 출근 20명 · 환산 근무인원 20명</div>
+ <div class="attendance-head"><span>이름</span><span>구분</span><span>사유</span><span></span></div>
+ <div id="attendanceRows">${items.map(attendanceRow).join('')}</div>
+ <div class="actions" style="margin-top:10px"><button type="button" class="btn" data-action="addAttendance">결근 / 연차 / 반차 추가</button><span class="hint">최대 20명 · 결근·연차는 출근인원에서 제외, 반차는 0.5명 환산</span></div></div>`;
+}
+function attendanceFromForm(form){
+ const entries=[...form.querySelectorAll('.attendance-row')].map(row=>({name:row.querySelector('.attendance-name').value.trim(),type:row.querySelector('.attendance-type').value,reason:row.querySelector('.attendance-reason').value.trim()}));
+ if(entries.length>20)throw Error('출결은 최대 20명까지 등록할 수 있습니다.');
+ if(entries.some(x=>!x.name||!x.reason))throw Error('결근·연차·반차는 근무자 이름과 사유를 모두 작성하세요.');
+ if(new Set(entries.map(x=>x.name.replace(/\s/g,'').toLowerCase())).size!==entries.length)throw Error('출결 근무자 이름이 중복되었습니다.');
+ return entries;
+}
+function refreshAttendance(){
+ const rows=[...document.querySelectorAll('.attendance-row')].map(row=>({type:row.querySelector('.attendance-type').value}));
+ const stat=attendanceStats(rows);
+ const v=$('#attendanceSummary');if(v)v.textContent=`총 20명 · 결근 ${stat.absent}명 · 연차 ${stat.annual}명 · 반차 ${stat.half}명 · 실제 출근 ${stat.present}명 · 환산 근무인원 ${stat.equivalent}명`;
+ const attendanceCount=$('#f_workerCount');if(attendanceCount&&$('#f_workType')?.value==='일반')attendanceCount.value=stat.present;
+}
+// 시작·종료를 각각 하나의 선택 상자로 표시하고 30분 단위로 제공합니다.
+function journalTimeSelect(name,label,value=''){
+ const slots=Array.from({length:48},(_,i)=>`${String(Math.floor(i/2)).padStart(2,'0')}:${i%2?'30':'00'}`);
+ const selected=String(value||'');
+ // 이전 버전에서 등록한 15분 단위 등의 시간을 수정할 때 삭제하지 않습니다.
+ if(/^([01]\d|2[0-3]):[0-5]\d$/.test(selected)&&!slots.includes(selected))slots.push(selected);
+ slots.sort();
+ return `<div class="field"><label for="f_${name}">${esc(label)}</label><select id="f_${name}" name="${name}" ${name==='endTime'?`data-original-end="${esc(selected)}"`:''} required><option value="">시간 선택</option>${slots.map(v=>`<option value="${v}" ${v===selected?'selected':''}>${v}</option>`).join('')}</select></div>`;
+}
+function journalForm(r={}){
+ const names=Array.isArray(r.workers)?r.workers:parseWorkers(r.worker||'');
+ const nameInputs=`<div class="field wide"><label for="journalWorkerNames">야근·특근 근무자 선택</label><input id="journalWorkerNames" name="workerNames" class="journal-person" type="text" maxlength="850" autocomplete="off" placeholder="설정에서 등록한 직원 선택 또는 이름 직접 입력" value="${esc(names.join(', '))}"><span class="hint">등록 직원은 아래에서 선택할 수 있습니다. 최대 20명.</span><div class="roster-options" id="journalRoster">${registeredEmployees.map(n=>`<label><input type="checkbox" class="roster-check" value="${esc(n)}" ${names.includes(n)?'checked':''}>${esc(n)}</label>`).join('')||'<span class="hint">설정에서 직원을 먼저 등록하세요.</span>'}</div></div>`;
+ const duration=journalNetDuration(r.startTime||'',r.endTime||'',r.workType||'일반');
+ return `<form id="entryForm" class="journal-form" data-kind="journal" data-id="${esc(r.id||'')}">
+ <div class="sectionlabel">| 근무 기본정보</div><div class="grid">
+ ${input('date','년 월 일',r.date||today(),'date','required')}
+ ${select('workType','야근 / 특근',['일반','야근','특근'],r.workType||'일반','선택')}
+ ${number('totalStaff','총인원 (명)',r.totalStaff??((r.workType||'일반')==='일반'?20:''),'min="0" step="1" placeholder="직접 입력"')}
+ ${number('workerCount','근무자 (명)',(r.workType||'일반')==='일반'?20:names.length,'readonly min="0"')}
+ ${journalTimeSelect('startTime','시작 시간',r.startTime||'')}
+ ${journalTimeSelect('endTime','종료 시간',r.endTime||'')}
+ <div class="field"><label>실제 근무시간 (자동 계산)</label><div id="journalHours" class="time-total" aria-live="polite">${journalHours(duration)}</div><span id="journalLunchInfo" class="hint">일반근무는 점심시간 1시간 자동 공제</span></div>
+ </div>${attendanceForm(r)}<datalist id="employeeNameOptions">${registeredEmployees.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist><div id="journalNamesSection"><div class="sectionlabel">| 야근·특근 근무자 (최대 20명)</div><div class="journal-personnel">${nameInputs}</div>
+ <div class="hint" id="journalCountInfo">${names.length}명 입력됨</div></div>
+ <div class="sectionlabel">| 작업내용</div>
+ ${area('content','금일 작업 사항',r.content||'')}
+ ${area('specialNote','특이사항',r.specialNote||'')}
+ <div class="sectionlabel">| 확인</div>
+ <div class="notice">설정에서 등록한 부장/상무 도장 또는 사인을 사용합니다. 각 확인란을 선택해야 해당 문서에 표시됩니다. 이 표시는 전자결재나 본인인증을 대체하지 않습니다.</div>
+ <div class="checks"><label><input type="checkbox" name="chiefApproved" ${r.chiefApproved?'checked':''}> 부장 확인 이미지 표시</label><label><input type="checkbox" name="directorApproved" ${r.directorApproved?'checked':''}> 상무 확인 이미지 표시</label></div>
+ </form>`;
+}
+function readJournalForm(form){
+ const obj=readForm(form),type=obj.workType||'일반',regular=type==='일반';
+ const workers=regular?[]:parseWorkers(form.querySelector('[name="workerNames"]')?.value||'');
+ if(!regular){
+  if(workers.length>20)throw Error('근무자는 최대 20명까지 입력할 수 있습니다.');
+  if(!workers.length)throw Error('야근·특근 근무자 이름을 1명 이상 입력하세요.');
+  if(new Set(workers).size!==workers.length)throw Error('중복된 근무자 이름을 확인하세요.');
+ }
+ const attendance=regular?attendanceFromForm(form):attendanceEntries({attendance:[]});
+ const absence=attendanceStats(attendance);
+ const workerCount=regular?absence.present:workers.length;
+ const total=obj.totalStaff===''?(regular?20:workerCount):Number(obj.totalStaff);
+ if(!Number.isSafeInteger(total)||total<workerCount||(regular&&total!==20))throw Error('일반근무 총인원은 20명이며, 근무자 수보다 작을 수 없습니다.');
+ const duration=journalNetDuration(obj.startTime,obj.endTime,type);
+ if(duration===null)throw Error('시작 시간과 종료 시간을 각각 선택하세요. 같은 시각은 허용되지 않습니다.');
+ return {date:obj.date,company:obj.company||'',type,workType:type,totalStaff:total,workers,worker:workers.join(', '),attendance,workerCount,startTime:obj.startTime,endTime:obj.endTime,hoursTotal:Number(duration.toFixed(2)),content:obj.content||'',specialNote:obj.specialNote||'',chiefApproved:!!form.querySelector('[name="chiefApproved"]')?.checked,directorApproved:!!form.querySelector('[name="directorApproved"]')?.checked};
+}
+function journalPaper(r){
+ const names=Array.isArray(r.workers)?r.workers:parseWorkers(r.worker||'');
+ const regular=(r.workType||r.type||'일반')==='일반';
+ const attendance=regular?attendanceEntries(r):[];
+ const summary=attendanceStats(attendance);
+ const personCount=regular?summary.present:names.length;
+ const hours=r.hoursTotal??journalNetDuration(r.startTime,r.endTime,r.workType||r.type||'일반');
+ const stamp=(flag,data)=>flag&&data?`<img src="${esc(data)}" alt="확인 서명">`:'&nbsp;';
+ return `<div class="journal-paper" id="journalPrintable"><h2>작 업 일 지</h2><table><tbody>
+ <tr><th>년 월 일</th><td>${esc(r.date||'')}</td><th>총인원</th><td>${esc(r.totalStaff??'')} 명</td></tr>
+ <tr><th>근무자</th><td>${personCount} 명</td><th>야근/특근</th><td>${esc(r.workType||r.type||'')}</td></tr>
+ <tr><th>시간</th><td colspan="3">${esc(r.startTime||'--:--')} ~ ${esc(r.endTime||'--:--')} 까지 (실제 ${esc(journalHours(hours))}${regular?' · 점심시간 1시간 공제':''})</td></tr>
+ <tr><th>근무자 이름</th><td colspan="3" class="names journal-names-line">${regular?'주간근무 (기준 20명)':(names.length?names.map(esc).join(' · '):'　')}</td></tr>
+ ${regular?`<tr><th>주간 출결</th><td colspan="3">결근 ${summary.absent}명 / 연차 ${summary.annual}명 / 반차 ${summary.half}명 / 실제 출근 ${summary.present}명 / 환산 근무인원 ${summary.equivalent}명</td></tr><tr><th>결근·연차·반차 사유</th><td colspan="3">${attendance.length?attendance.map(x=>`${esc(x.name)} (${esc(x.type)}) — ${esc(x.reason)}`).join('<div class="attendance-print-separator"></div>'):'해당 없음'}</td></tr>`:''}
+ <tr><th>금일 작업 사항</th><td colspan="3"><div class="longtext">${esc(r.content||'')}</div></td></tr>
+ <tr><th>특이사항</th><td colspan="3"><div class="longtext">${esc(r.specialNote||'')}</div></td></tr>
+ <tr><th>확인</th><td colspan="3"><div class="signcells"><div class="signitem"><b>부장 확인 (서명)</b><div class="sign-area">${stamp(r.chiefApproved,r.chiefStamp)}</div></div><div class="signitem"><b>상무 확인 (서명)</b><div class="sign-area">${stamp(r.directorApproved,r.directorStamp)}</div></div></div></td></tr>
+ </tbody></table></div>`;
+}
+async function printJournal(r){
+ const title='KC에코텍 작업일지 '+(r.date||'');
+ const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${document.querySelector('style').textContent}body{background:white;padding:5mm}.journal-paper{max-width:none} @page{size:A4 portrait;margin:12mm}</style></head><body>${journalPaper(r)}<script>window.addEventListener('load',()=>window.print())<\/script></body></html>`;
+ const w=window.open('','_blank');if(!w)throw Error('인쇄 창이 차단되었습니다. 팝업을 허용하세요.');w.document.write(html);w.document.close();
+}
+async function showJournal(rid){const r=await get('journal',rid);if(!r)throw Error('작업일지를 찾지 못했습니다.');modal('작업일지 확인',journalPaper(r),`<button class="btn" data-action="close">닫기</button><button class="btn" data-printjournal="${esc(rid)}">작업일지 인쇄</button><button class="btn primary" data-edit="journal:${esc(rid)}">수정</button>`)}
+// 야근 종료시간은 17:00부터 선택: 스크롤해야 하는 오전·낮 시간 제거.
+// 기존 작업일지의 이전 종료 시각은 수정 전까지 보존합니다.
+function limitOvertimeEndOptions(){
+ const end=$('#f_endTime');if(!end)return;
+ const overtime=$('#f_workType')?.value==='야근';
+ const original=end.dataset.originalEnd||'';
+ const current=end.value;
+ const values=Array.from({length:48},(_,i)=>`${String(Math.floor(i/2)).padStart(2,'0')}:${i%2?'30':'00'}`);
+ if(original&&/^([01]\d|2[0-3]):[0-5]\d$/.test(original)&&!values.includes(original))values.push(original);
+ values.sort();
+ const allowed=values.filter(t=>!overtime||t>='17:00'||t===original);
+ const next=allowed.includes(current)?current:'';
+ end.innerHTML='<option value="">시간 선택</option>'+allowed.map(t=>`<option value="${t}">${t}${overtime&&t===original&&t<'17:00'?' (기존 기록)':''}</option>`).join('');
+ end.value=next;
+}
+function updateJournalStats(){
+ limitOvertimeEndOptions();
+ const type=$('#f_workType')?.value||'일반',regular=type==='일반';
+ const area=$('#journalNamesSection');if(area)area.classList.toggle('hidden',regular);
+ const attendanceArea=$('#journalAttendanceSection');if(attendanceArea)attendanceArea.classList.toggle('hidden',!regular);
+ const people=parseWorkers($('#journalWorkerNames')?.value||'');
+ const headcount=regular?attendanceStats([...document.querySelectorAll('.attendance-row')].map(row=>({type:row.querySelector('.attendance-type').value}))).present:people.length;
+ const count=$('#f_workerCount');if(count)count.value=headcount;
+ const total=$('#f_totalStaff');
+ // 일반근무 선택 시 인원은 전원 20명으로 자동 반영. 야근·특근 전환 시 총인원은 직접 조정 가능.
+ if(total&&regular)total.value=20;
+ else if(total&&(!total.value||Number(total.value)<headcount))total.value=headcount||'';
+ const info=$('#journalCountInfo');if(info){info.textContent=`${people.length}명 입력됨 / 최대 20명${people.length>20?' — 인원을 줄여주세요':''}`;info.style.color=people.length>20?'#B63B48':'';}
+ refreshAttendance();
+ const dest=$('#journalHours');if(dest)dest.textContent=journalHours(journalNetDuration($('#f_startTime')?.value,$('#f_endTime')?.value,type));
+ const lunchInfo=$('#journalLunchInfo');if(lunchInfo)lunchInfo.textContent=regular?'일반근무는 점심시간 1시간 자동 공제':'야근·특근은 점심시간을 공제하지 않음';
+}
+async function saveStamp(file,key){if(!file)return;if(!['image/jpeg','image/png'].includes(file.type))throw Error('서명 이미지는 JPG 또는 PNG만 허용합니다.');if(file.size>2*1024*1024)throw Error('이미지는 2MB 이하로 선택하세요.');const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file)});await put('settings',{key,value:data});await settingsPage();toast('확인 이미지를 저장했습니다.')}
+async function removeStamp(key){if(!confirm('설정된 확인 이미지를 삭제하시겠습니까? 기존 작업일지에 저장된 확인 이미지는 유지됩니다.'))return;await del('settings',key);await settingsPage()}
+function standardForm(type,r={}){const isNew=!r.id;let body='';const dt=input('date',type==='inbound'?'입고일':type==='outbound'?'출고일':type==='cleaning'?'세정일':type==='overtime'||type==='holiday'?'근무일':'작업일',r.date||today(),'date','required');
+if(type==='inbound')body=dt+companyInput(r.company)+select('owner','자재 소유구분',['업체 자재','KC 자재'],r.owner||'업체 자재')+select('size','사이즈',SIZES,r.size)+select('material','재질',['AP','BARE'],r.material)+number('qty','입고수량 (EA)',r.qty||'','required step="1"')+input('certNo','성적서번호',r.certNo||'')+area('note','특이사항',r.note)+fileInput('성적서 / 도면');
+if(type==='cleaning')body=dt+companyInput(r.company)+area('content','세정 내용',r.content)+`<div class="field wide"><div class="notice">작업 목록을 복사하여 한 번에 붙여넣습니다. 업체와 날짜는 전체 행에 공통 적용됩니다. 붙여넣기 후 표를 확인하고 저장하세요.</div></div>`+detailEditor(r.details||[])+fileInput('세정 자료');
+if(type==='outbound')body=dt+companyInput(r.company)+`<div class="field wide"><label>차감할 입고 재고 (업체·재질·규격·성적서 일치)</label><select name="lotId" id="lotSelect" required></select><span class="hint" id="lotInfo">입고 재고에서 정확한 항목을 선택하세요.</span></div>`+number('qty','출고 수량 (EA)',r.qty||'','required step="1"')+number('unitPrice','단가 (원/EA)',r.unitPrice??'')+area('note','출고 내용',r.note)+detailEditor(r.details||[])+fileInput('출고 자료');
+if(type==='processing')body=dt+companyInput(r.company)+select('type','작업구분',['티뽑기','90도 엘보','45도 엘보','티','조인트 금형','파이프 컷팅','벤딩','기타'],r.type)+select('material','재질',['AP','BARE'],r.material)+input('size','사이즈 / 규격',r.size||'')+number('qty','작업 수량',r.qty||'')+select('status','진행상태',['작업 대기','작업중','작업완료'],r.status||'작업 대기')+area('content','작업 내용',r.content)+fileInput('도면 / 작업 자료');
+if(type==='journal')return journalForm(r);
+if(type==='overtime'||type==='holiday')body=dt+`<div class="field wide"><label for="f_worker">근무자 이름 (여러 명 동시 등록)</label><textarea id="f_worker" name="worker" required placeholder="예: 김철수, 이영희, 박민수&#10;또는 한 줄에 한 명씩 입력">${esc(r.worker||'')}</textarea><span class="hint">이름은 쉼표 또는 줄바꿈으로 구분하세요. 한 근무일에 전체 근무자를 함께 저장합니다.</span></div>`+number('workerCount','근무자 수 (명)',r.workerCount??parseWorkers(r.worker||'').length,'required min="1" step="1" readonly')+input('hours','근무시간',r.hours||'','text','required placeholder="예: 18:00~21:00 (3시간)"')+area('content','작업 내용',r.content);
+return `<form id="entryForm" data-kind="${type}" data-id="${esc(r.id||'')}"><div class="grid">${body}</div></form>`}
+function detailEditor(rows){return `<div class="field wide"><div class="sectionlabel">| 작업 세부내역</div><div class="actions"><button class="btn primary" type="button" data-action="pasteDetail">목록 복사 · 붙여넣기</button><button class="btn" type="button" data-action="clearDetail">목록 비우기</button></div><div class="hint">엑셀에서 8열(도면NO부터 비고까지) 또는 번호 포함 9열 목록을 복사해 붙여넣으세요. 표 제목이 있어도 됩니다. 성적서번호 공란도 허용합니다. 붙여넣기 후 아래 표에서 수정·삭제할 수 있습니다.</div><div id="importMeta" class="hint"></div><div id="detailGrid"></div></div>`}
+const DETAIL_HEADERS=['도면NO','LINE','PIPE규격','성적서NO','길이','수량','홀 수','비고'];
+function detailTable(){const el=$('#detailGrid');if(!el)return;const per=60,maxPage=Math.max(0,Math.ceil(currentImport.length/per)-1);detailPage=Math.min(Math.max(0,detailPage),maxPage);const start=detailPage*per,rows=currentImport.slice(start,start+per);const sum=currentImport.reduce((s,r)=>s+(Number(r[5])||0),0);el.innerHTML=`<div class="scroll preview"><table class="data"><thead><tr><th>행</th>${DETAIL_HEADERS.map(h=>`<th>${h}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${start+i+1}</td>${DETAIL_HEADERS.map((h,k)=>`<td><input class="input detailcell" data-i="${start+i}" data-k="${k}" value="${esc(r[k]??'')}" style="width:${k===0?160:k===3?130:83}px" aria-label="${h}"></td>`).join('')}<td><button class="btn sm" data-remdetail="${start+i}">삭제</button></td></tr>`).join('')||`<tr><td colspan="10" class="empty">위의 목록 복사 · 붙여넣기 버튼으로 작업 내용을 등록하세요.</td></tr>`}</tbody></table></div><div class="foot"><b>총 ${fmt(currentImport.length)}행 · 수량 합계 ${fmt(sum)} EA</b><div class="btnrow"><button type="button" class="btn sm" data-action="detailPrev" ${detailPage===0?'disabled':''}>이전 60행</button><span>${detailPage+1} / ${maxPage+1}페이지</span><button type="button" class="btn sm" data-action="detailNext" ${detailPage===maxPage?'disabled':''}>다음 60행</button></div></div>`}
+
+async function openForm(type,existing){if(type==='journal')registeredEmployees=(await get('settings','employees'))?.value||[];const r=existing||{};currentImport=(r.details||[]).map(x=>[...x]);detailPage=0;fileDraft=[];modal(`${CONFIG[type].title} ${r.id?'수정':'등록'}`,standardForm(type,r),formFooter(type,r.id?r:null));if(['outbound','cleaning'].includes(type))detailTable();if(type==='outbound')await fillLots(r.lotId);if(type==='journal')updateJournalStats();await fillCompanies();await renderFiles(r.fileIds||[])}
+async function fillCompanies(){const el=$('#companyList');if(!el)return;const companies=await companyNames();el.innerHTML=companies.map(c=>`<option value="${esc(c)}"></option>`).join('')}
+async function companyNames(){const names=new Set((await get('settings','companies'))?.value||[]);for(const type of ['inbound','outbound','cleaning','processing']){const allItems=await all(type);for(const r of allItems)if(r.company)names.add(r.company)}return [...names].sort((a,b)=>a.localeCompare(b,'ko'))}
+async function fillLots(selected=''){const el=$('#lotSelect');if(!el)return;const lots=(await all('lots')).sort((a,b)=>b.date.localeCompare(a.date));el.innerHTML='<option value="">입고 재고 선택</option>'+lots.filter(x=>x.balance>0||x.id===selected).map(x=>`<option value="${esc(x.id)}" ${x.id===selected?'selected':''}>${esc(x.company)} | ${esc(x.owner)} | ${esc(x.size)} | ${esc(x.material)} | ${esc(x.certNo||'성적서 없음')} | 잔고 ${fmt(x.balance)}</option>`).join('');lotLabel()}
+async function lotLabel(){const el=$('#lotInfo'),lotId=$('#lotSelect')?.value;if(!el)return;const l=lotId?await get('lots',lotId):null;el.textContent=l?`업체: ${l.company} / 소유: ${l.owner} / 사이즈: ${l.size} / 재질: ${l.material} / 성적서: ${l.certNo||'미등록'} / 잔고: ${fmt(l.balance)} EA`:'출고 시 차감할 정확한 입고 재고를 선택하세요.'}
+function readForm(form){const obj={};for(const [k,v] of new FormData(form).entries()){if(k==='files')continue;obj[k]=v}for(const k of ['qty','unitPrice'])if(k in obj)obj[k]=obj[k]===''?0:Number(obj[k]);return obj}
+function parseWorkers(value){return String(value||'').split(/[,，、;\n\r]+/).map(x=>x.trim()).filter(Boolean)}
+function validPosInt(v,label){if(!Number.isSafeInteger(v)||v<=0)throw Error(`${label}은 1 이상의 정수여야 합니다.`)}
+function normDetails(){return currentImport.map(row=>row.map(x=>String(x??'').trim())).filter(row=>row.some(x=>x!=='')).map((row,i)=>{if(!row[0])throw Error(`세부내역 ${i+1}행: 도면NO 누락`);if(!/^\d+$/.test(row[5]||'')||Number(row[5])<=0)throw Error(`세부내역 ${i+1}행: 수량은 1 이상의 정수여야 합니다.`);return row})}
+function detailsQty(ds){return ds.reduce((a,x)=>a+Number(x[5]),0)}
+async function collectFiles(files){const result=[];for(const f of files){if(!f.name)continue;if(!/\.(pdf|jpe?g|png)$/i.test(f.name))throw Error('첨부는 PDF, JPG, PNG만 지원합니다.');if(f.size>40*1024*1024)throw Error('첨부 파일 한 개는 40MB 이하여야 합니다.');result.push({id:id(),name:f.name,mime:f.type||'application/octet-stream',size:f.size,blob:f,createdAt:now()})}return result}
+async function saveEntry(form){const type=form.dataset.kind,oldId=form.dataset.id;const old=oldId?await get(type,oldId):null;const obj=type==='journal'?readJournalForm(form):readForm(form);if(!obj.date)throw Error('날짜를 입력하세요.');if(['inbound','cleaning','processing'].includes(type)&&!obj.company?.trim())throw Error('업체를 입력하세요.');if(type==='inbound'){if(!obj.size||!obj.material||!obj.owner)throw Error('소유·사이즈·재질을 입력하세요.');validPosInt(obj.qty,'입고 수량')}
+if(type==='outbound'){if(!obj.company?.trim())throw Error('출고 업체를 입력하세요.');if(!obj.lotId)throw Error('차감할 입고 재고를 선택하세요.');validPosInt(obj.qty,'출고 수량')}
+if(type==='overtime'||type==='holiday'){const people=parseWorkers(obj.worker);if(!people.length)throw Error('근무자 이름을 입력하세요.');if(new Set(people).size!==people.length)throw Error('근무자 이름이 중복되어 있습니다. 확인 후 저장하세요.');obj.worker=people.join(', ');obj.workerCount=people.length;validPosInt(obj.workerCount,'근무자 수');}
+if(type==='processing'&&!obj.type)throw Error('작업구분을 선택하세요.');
+if(['outbound','cleaning'].includes(type)){obj.details=normDetails();if(type==='cleaning'&&!obj.details.length)throw Error('세정 작업 목록을 복사하여 붙여넣어 주세요.');if(type==='outbound'&&!obj.details.length)throw Error('출고 작업 목록을 복사하여 붙여넣어 주세요.');if(type==='outbound'&&detailsQty(obj.details)!==obj.qty)throw Error(`세부내역 수량 합계(${detailsQty(obj.details)})와 출고 수량(${obj.qty})이 다릅니다.`)}
+if(type==='journal'){
+ if(obj.chiefApproved){obj.chiefStamp=old?.chiefApproved&&old?.chiefStamp?old.chiefStamp:(await get('settings','chiefStamp'))?.value||'';if(!obj.chiefStamp)throw Error('부장 도장/서명을 설정에 먼저 등록하세요.')}else obj.chiefStamp='';
+ if(obj.directorApproved){obj.directorStamp=old?.directorApproved&&old?.directorStamp?old.directorStamp:(await get('settings','directorStamp'))?.value||'';if(!obj.directorStamp)throw Error('상무 도장/서명을 설정에 먼저 등록하세요.')}else obj.directorStamp='';
+ }
+const files=await collectFiles(form.querySelector('[name=files]')?.files||[]);const savedFileIds=[...(old?.fileIds||[]),...files.map(f=>f.id)];const item={...old,...obj,id:oldId||id(),fileIds:savedFileIds,createdAt:old?.createdAt||now(),updatedAt:now()};
+const stores=[type,'files',...(type==='inbound'||type==='outbound'?['lots']:[])];const t=db.transaction(stores,'readwrite');const s=t.objectStore(type);const fs=t.objectStore('files');for(const f of files)fs.put(f);
+if(type==='inbound'){const l=t.objectStore('lots');const oldLot=old?await req(l.get(old.id)):null;const used=oldLot?oldLot.qty-oldLot.balance:0;if(old&&used>0&&[old.company!==item.company,old.owner!==item.owner,old.size!==item.size,old.material!==item.material,old.certNo!==item.certNo].some(Boolean)){t.abort();throw Error('이미 출고된 입고 건은 업체·재질·규격·성적서 등을 변경할 수 없습니다.')}if(item.qty<used){t.abort();throw Error(`이미 ${used} EA 출고되어 입고수량을 그 미만으로 수정할 수 없습니다.`)}l.put({id:item.id,date:item.date,company:item.company,owner:item.owner,size:item.size,material:item.material,certNo:item.certNo,qty:item.qty,balance:item.qty-used,updatedAt:now()})}
+if(type==='outbound'){const l=t.objectStore('lots');const oldLot=old?await req(l.get(old.lotId)):null;const newLot=await req(l.get(item.lotId));if(!newLot){t.abort();throw Error('입고 재고를 찾을 수 없습니다.')}const refundable=old&&old.lotId===item.lotId?old.qty:0;if(newLot.balance+refundable<item.qty){t.abort();throw Error(`재고 부족: 선택한 항목의 사용 가능 수량은 ${newLot.balance+refundable} EA입니다.`)}if(oldLot&&oldLot.id!==newLot.id){oldLot.balance+=old.qty;l.put(oldLot)}newLot.balance=newLot.balance+refundable-item.qty;l.put(newLot);item.sourceCompany=newLot.company;item.size=newLot.size;item.material=newLot.material;item.certNo=newLot.certNo;item.owner=newLot.owner}
+s.put(item);await doneTx(t);closeModal();toast('저장되었습니다.');await render()}
+async function deleteEntry(type,recordId){if(!confirm('해당 기록을 삭제하시겠습니까?'))return;const old=await get(type,recordId);if(!old)return;const t=db.transaction(type==='inbound'||type==='outbound'?[type,'lots']:[type],'readwrite');if(type==='inbound'){const lots=t.objectStore('lots');const l=await req(lots.get(recordId));if(l&&l.balance!==l.qty){t.abort();throw Error('이미 출고된 입고 내역은 삭제할 수 없습니다. 출고 기록을 먼저 확인하세요.')}lots.delete(recordId)}if(type==='outbound'){const lots=t.objectStore('lots');const l=await req(lots.get(old.lotId));if(l){l.balance+=old.qty;lots.put(l)}}t.objectStore(type).delete(recordId);await doneTx(t);closeModal();toast('삭제되었습니다.');await render()}
+async function filesHTML(ids){const files=await Promise.all(ids.map(x=>get('files',x)));return files.filter(Boolean).map(f=>`<button class="btn sm" data-file="${esc(f.id)}">${esc(f.name)}</button>`).join('')||'<span class="muted">첨부 파일 없음</span>'}
+async function renderFiles(ids){const el=$('#existingFiles');if(el)el.innerHTML=await filesHTML(ids)}
+async function openFile(fid){const f=await get('files',fid);if(!f)return toast('파일을 찾을 수 없습니다.');const url=URL.createObjectURL(f.blob);displayObjectURLs.push(url);window.open(url,'_blank','noopener,noreferrer')||toast('팝업이 차단되었습니다. 브라우저 설정을 확인하세요.')}
+async function viewEntry(type,rid){if(type==='journal')return showJournal(rid);const item=await get(type,rid);if(!item)return toast('데이터를 찾을 수 없습니다.');const headers=Object.entries(item).filter(([k])=>!['id','details','fileIds','createdAt','updatedAt'].includes(k));const aliases={date:'연월일',company:'업체',owner:'소유구분',sourceCompany:'입고 업체',size:'사이즈',material:'재질',qty:'수량',balance:'잔고',certNo:'성적서번호',lotId:'입고 식별번호',unitPrice:'단가',note:'비고',content:'작업 내용',type:'작업 구분',status:'진행상태',worker:'근무자 이름',workerCount:'근무자 수 (명)',hours:'근무시간'};let extra='';if(type==='inbound'){const lot=await get('lots',rid);extra=`<div class="sectionlabel">| 입고 잔고</div><strong>${fmt(lot?.balance||0)} EA</strong>`}if(item.details?.length)extra+=`<div class="sectionlabel">| 세부 작업내용</div>${detailView(item.details)}`;extra+=`<div class="sectionlabel">| 첨부 파일</div><div class="filelist">${await filesHTML(item.fileIds||[])}</div>`;modal('상세 조회',`<div class="viewgrid">${headers.map(([k,v])=>`<div><b>${esc(aliases[k]||k)}</b>${esc(v)}</div>`).join('')}</div>${extra}`,`<button class="btn" data-action="close">닫기</button>${type!=='stock'?`<button class="btn primary" data-edit="${type}:${esc(rid)}">수정</button>`:''}`)}
+function detailView(rows){return `<div class="scroll"><table class="data"><thead><tr>${DETAIL_HEADERS.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function txt(v){return String(v??'').trim()}
+function aliasHeader(h){const v=txt(h).replace(/[\s_\-\.()（）\[\]]/g,'').toLowerCase();const groups=[['도면no','도면번호','도면명','drawingno'],['line','라인'],['pipe규격','pipe사이즈','pipea','규격','pipesize'],['성적서no','pipe성적서no','성적서번호','pipemillno','millno'],['길이','length'],['수량','수량ea','qty','quantity'],['홀수','홀수량','hole','holes'],['비고','remark','remarks','note']];return groups.findIndex(a=>a.includes(v))}
+function parseDetailRows(matrix){
+ const cells=matrix.map(row=>row.map(txt));
+ const found=cells.map((row,index)=>({index,matches:row.filter(c=>aliasHeader(c)>=0).length,hasDrawing:row.some(c=>aliasHeader(c)===0),hasQty:row.some(c=>aliasHeader(c)===5)})).filter(x=>x.matches>=4&&x.hasDrawing&&x.hasQty).sort((a,b)=>b.matches-a.matches);
+ const hasHeader=found.length>0,idx=hasHeader?found[0].index:-1;
+ const columns=Array(8).fill(-1);
+ if(hasHeader){cells[idx].forEach((h,j)=>{const i=aliasHeader(h);if(i>=0){if(columns[i]!==-1)throw Error('중복된 열 제목: '+h);columns[i]=j}});if([0,1,2,4,5].some(i=>columns[i]<0))throw Error('도면NO, LINE, PIPE규격, 길이, 수량 열은 필요합니다.');}
+ const result=[];let discarded=0;
+ for(let i=idx+1;i<cells.length;i++){
+  const row=cells[i];if(!row.some(Boolean))continue;
+  if(/^합\s*계$|^총\s*계$|^total$/i.test(row[0])){discarded++;continue}
+  let d;
+  if(hasHeader){d=columns.map(j=>j<0?'':row[j]||'')}
+  else {let start=0;if(/^\d+$/.test(row[0])&&row.length>=9)start=1;d=row.slice(start,start+8);while(d.length<8)d.push('')}
+  if(!d[0]||/^[-–]+$/.test(d[0])||aliasHeader(d[0])===0){discarded++;continue}
+  if(!/^\d+$/.test(d[5])||Number(d[5])<=0)throw Error(`${i+1}행의 수량을 확인해 주세요: ${d[0]} (수량=${d[5]||'공란'})`);
+  result.push(d)
+ }
+ if(!result.length)throw Error('도면번호와 수량이 들어 있는 작업내역 행을 찾을 수 없습니다.');
+ if(result.length>5000)throw Error('한 건당 최대 5,000행까지 등록 가능합니다.');
+ return result;
+}
+function parsePastedTable(text){
+ const lines=text.replace(/\r/g,'').trim().split('\n').filter(x=>x.trim());
+ if(!lines.length)throw Error('붙여넣을 데이터가 없습니다.');
+ if(lines[0].trim().startsWith('|'))return lines.filter(x=>!/^\s*\|?\s*:?-{2,}/.test(x)).map(line=>line.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.replace(/&nbsp;|　/g,' ').trim()));
+ return parseCSV(text);
+}
+function parseCSV(text){const delim=text.split(/\r?\n/,1)[0].includes('\t')?'\t':',';let rows=[],r=[],field='',quoted=false;for(let i=0;i<text.length;i++){const ch=text[i];if(ch==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++}else quoted=!quoted}else if(ch===delim&&!quoted){r.push(field);field=''}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&text[i+1]==='\n')i++;r.push(field);rows.push(r);r=[];field=''}else field+=ch}if(quoted)throw Error('CSV 따옴표가 닫히지 않았습니다.');if(field||r.length){r.push(field);rows.push(r)}return rows}
+async function pasteDetail(){modal('표 붙여넣기',`<div class="notice">엑셀에서 도면NO부터 비고까지 8열을 복사해 붙여넣으세요. NO 포함 9열, 머리글 있는 표, | 구분 표도 가능합니다. 적용하면 현재 목록을 교체하며 저장 전 확인·수정할 수 있습니다.</div><textarea id="pasteArea" class="input" style="width:100%;min-height:220px" placeholder="도면NO\tLINE\tPIPE 규격\tPIPE성적서NO\t길이\t수량\t홀 수\t비고\nFMA08-GN2-TEE-01\tA1K AP\t300A\tSE53452 (1JBS3A-048)\t5800\t1\t1\tAP"></textarea>`,`<button class="btn" data-action="cancelPaste">취소</button><button class="btn primary" data-action="applyPaste">적용</button>`)}
+// 표 붙여넣기 시 원래 작성중인 폼의 입력값을 유지하기 위해 간단한 중첩 패널 사용
+let savedModalHTML=null,savedModalFields=[];
+function openPasteOverlay(){savedModalHTML=$('#modalRoot').innerHTML;savedModalFields=[...$('#modalRoot').querySelectorAll('input:not([type=file]),select,textarea')].map(e=>({id:e.id,name:e.name,value:e.value,checked:e.checked}));pasteDetail().catch(e=>toast(e.message))}
+function savePasteRows(){const matrix=parsePastedTable($('#pasteArea').value);const rows=parseDetailRows(matrix);if(rows.length>5000)throw Error('한 건당 최대 5,000행까지 등록할 수 있습니다.');restorePasteModal();currentImport=rows;detailPage=0;detailTable();const qtyInput=$('#entryForm[data-kind="outbound"] [name="qty"]');if(qtyInput)qtyInput.value=String(detailsQty(rows));const meta=$('#importMeta');if(meta)meta.textContent=`${rows.length}행 · 수량 ${detailsQty(rows)} EA · 저장 전 확인`;toast(`${rows.length}행을 가져왔습니다. 내용을 확인한 후 저장하세요.`)}
+function restorePasteModal(){if(!savedModalHTML)return;$('#modalRoot').innerHTML=savedModalHTML;for(const v of savedModalFields){const el=v.id?document.getElementById(v.id):null;if(el){el.value=v.value;if(el.type==='checkbox')el.checked=v.checked}}savedModalHTML=null;savedModalFields=[];detailTable()}
+function cancelPaste(){if(savedModalHTML)restorePasteModal();else closeModal()}
+function csvCell(v){const s=String(v??'');return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function downloadBlob(data,name,mime){const b=data instanceof Blob?data:new Blob([data],{type:mime});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}
+async function filteredRecords(selectedOnly=false){const name=page==='stock'?'lots':page;const f=currentFilters;const rows=[];await new Promise((resolve,reject)=>{const s=store(name).index('date');const key=(f.from||f.to)?IDBKeyRange.bound(f.from||'0000-01-01',f.to||'9999-12-31'):null;const r=s.openCursor(key,'prev');r.onsuccess=()=>{const c=r.result;if(!c)return resolve();if(matches(c.value,f)&&(!selectedOnly||selectedIds.has(c.value.id)))rows.push(c.value);c.continue()};r.onerror=()=>reject(r.error)});return rows}
+// 날짜별 엑셀: 현재 화면의 검색 조건을 적용하고 일/월/연도 단위로 시트를 분리한다.
+const DETAIL_EXPORT_HEADERS=['도면NO','LINE','PIPE 규격','PIPE성적서NO','길이','수량','홀 수','비고'];
+function exportPeriodKey(date,period){const value=String(date||'');return period==='year'?value.slice(0,4):period==='month'?value.slice(0,7):value.slice(0,10)}
+function excelSafe(v){const x=v==null?'':v;if(typeof x==='string'&&/^[=+@-]/.test(x.trim())&&!/^-\d+(\.\d+)?$/.test(x.trim()))return "'"+x;return x}
+function exportMatrixFor(type,records){
+ if(type==='inbound')return [['입고일','업체','소유구분','사이즈','재질','입고수량(EA)','현재잔고(EA)','성적서번호','특이사항'],...records.map(r=>[r.date,r.company,r.owner,r.size,r.material,Number(r.qty)||0,Number(r._balance)||0,r.certNo||'',r.note||''])];
+ const cleaning=type==='cleaning';const heads=cleaning?['세정일','세정업체','세정내용',...DETAIL_EXPORT_HEADERS]:['출고일','출고업체','소유구분','차감재고 업체','사이즈','재질','출고수량(EA)','단가(원/EA)','성적서번호','출고내용',...DETAIL_EXPORT_HEADERS];
+ const matrix=[heads];
+ for(const r of records){const list=r.details?.length?r.details:[Array(8).fill('')];for(const d of list){if(cleaning)matrix.push([r.date,r.company,r.content||'',...d]);else matrix.push([r.date,r.company,r.owner||'',r.sourceCompany||'',r.size||'',r.material||'',Number(r.qty)||0,Number(r.unitPrice)||0,r.certNo||'',r.note||'',...d]);}}
+ return matrix;
+}
+function makeExcelSheet(matrix){const safe=matrix.map((row,i)=>i===0?row:row.map(excelSafe));const ws=XLSX.utils.aoa_to_sheet(safe);ws['!cols']=safe[0].map((head,i)=>({wch:Math.min(50,Math.max(13,String(head).length*2+5,...safe.slice(1,90).map(row=>Math.min(48,String(row[i]??'').length+3))))}));ws['!autofilter']={ref:ws['!ref']};return ws}
+async function exportDatedXlsx(){
+ if(!['inbound','cleaning','outbound'].includes(page))throw Error('입고·세정·출고 메뉴에서 사용하세요.');
+ if(!window.XLSX)throw Error('엑셀 생성 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.');
+ // 버튼 클릭 시 날짜와 업체, 검색 조건의 최신 입력값을 사용한다.
+ const f=filterValues();currentFilters=f;pageIndex=0;selectedIds.clear();
+ const rows=await filteredRecords();if(!rows.length)throw Error('선택한 기간의 자료가 없습니다. 검색 기간을 확인하세요.');
+ if(page==='inbound'){
+  // 잔고는 출고 차감이 반영된 현재 잔고이며, 과거 기준일 잔고가 아니다.
+  const txn=db.transaction('lots','readonly');const lotStore=txn.objectStore('lots');
+  const lots=await Promise.all(rows.map(r=>req(lotStore.get(r.id))));
+  rows.forEach((r,i)=>r._balance=lots[i]?.balance??0);
+ }
+ const period=$('#exportPeriod')?.value||'day';
+ const grouped=new Map();for(const r of rows){const key=exportPeriodKey(r.date,period)||'날짜없음';if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)}
+ // 한 통합 목록과 날짜별 시트를 포함한다. 엑셀의 시트 개수 제한을 고려해 그룹이 많으면 통합 목록만 저장한다.
+ const wb=XLSX.utils.book_new();const overview=[['기간','등록 건수','수량(EA)','세부 행 수']];
+ for(const [key,group] of [...grouped].sort((a,b)=>a[0].localeCompare(b[0])))overview.push([key,group.length,group.reduce((sum,r)=>sum+(page==='cleaning'?detailsQty(r.details||[]):Number(r.qty||0)),0),group.reduce((sum,r)=>sum+(r.details?.length||0),0)]);
+ XLSX.utils.book_append_sheet(wb,makeExcelSheet(overview),'날짜별 집계');
+ XLSX.utils.book_append_sheet(wb,makeExcelSheet(exportMatrixFor(page,rows)),'전체 목록');
+ const maxSheets=180;const individual=grouped.size<=maxSheets;
+ if(individual)for(const [key,group] of [...grouped].sort((a,b)=>a[0].localeCompare(b[0])))XLSX.utils.book_append_sheet(wb,makeExcelSheet(exportMatrixFor(page,group)),key.replace(/[^\w가-힣-]/g,'_').slice(0,31));
+ const label=period==='day'?'일별':period==='month'?'월별':'연별';const start=f.from||'전체',end=f.to||'전체';
+ XLSX.writeFile(wb,`KC에코텍_${page==='inbound'?'입고':page==='cleaning'?'세정':'출고'}_${label}_${start}_${end}.xlsx`);
+ await tableRender();
+ toast(individual?`${rows.length}건을 ${label} 엑셀로 저장했습니다.`:`${grouped.size}개 기간으로 시트가 많아 집계·전체목록으로 저장했습니다.`);
+}
+async function exportRows(format='csv',selectedOnly=false){if(!CONFIG[page])return;const rows=await filteredRecords(selectedOnly);if(!rows.length)throw Error('출력할 데이터가 없습니다.');const heads=CONFIG[page].headers;let matrix;if(page==='cleaning'){matrix=[['세정일','세정업체','세정내용',...DETAIL_HEADERS]];for(const r of rows){for(const d of r.details||[])matrix.push([r.date,r.company,r.content||'',...d]);if(!r.details?.length)matrix.push([r.date,r.company,r.content||'',...Array(8).fill('')])}}else{matrix=[heads.map(x=>x[1]),...rows.map(r=>heads.map(([k])=>k==='detailCount'?(r.details?.length||0):k==='detailQty'?detailsQty(r.details||[]):r[k]??''))]}const name=`KC에코텍_${CONFIG[page].title}_${today()}`;if(format==='print'){const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${esc(name)}</title><style>body{font-family:'Nanum Gothic',sans-serif;font-size:10px;color:#333}h2{text-align:center}table{border-collapse:collapse;width:100%}th,td{border:1px solid #555;padding:6px;text-align:left}th{background:#eee}@page{size:A4 landscape;margin:12mm}
+details.company-fold > summary{list-style:none;cursor:pointer;display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:6px;font-weight:700;color:var(--navy)}details.company-fold > summary::-webkit-details-marker{display:none}details.company-fold[open] > summary{background:#EAF1F8}.roster-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:7px;margin-top:9px}.roster-options label{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:5px;cursor:pointer}.roster-options label:has(input:checked){background:#EAF1F8;border-color:#155B91}.employee-table{margin-top:12px}
+/* 작업일지 전용 문서형 양식 */
+.journal-form{display:grid;gap:16px}.journal-form .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.journal-personnel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.journal-form .field input,.journal-form .field textarea,.journal-form .field select{font-size:13px}.journal-paper{border:2px solid #203A56;background:#fff;color:#263746;padding:18px;max-width:980px;margin:auto}.journal-paper h2{text-align:center;font-size:22px;margin:0 0 15px}.journal-paper table{border-collapse:collapse;width:100%;table-layout:fixed}.journal-paper td,.journal-paper th{border:1px solid #61778A;padding:10px 9px;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:top}.journal-paper th{background:#F0F3F7;color:#102C4A;width:145px;text-align:left}.journal-paper .signcells{display:flex;gap:24px;justify-content:flex-end}.journal-paper .signitem{text-align:center;width:115px}.journal-paper .signitem img{max-width:100px;max-height:66px;object-fit:contain}.journal-paper .longtext{min-height:110px;white-space:pre-wrap}.journal-paper .names{line-height:2.3}.journal-paper .name-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.journal-paper .name-box{min-height:33px;border:1px solid #BAC6D2;padding:6px 4px;text-align:center;font-size:12px}.journal-paper .name-box small{display:block;color:#778798;font-size:9px;text-align:left}.journal-paper .name-box span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.signature-preview{width:110px;min-height:75px;display:grid;place-items:center;border:1px solid var(--line);background:#fff}.signature-preview img{max-height:74px;max-width:108px;object-fit:contain}
+@media(max-width:720px){.journal-form .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journal-personnel{grid-template-columns:repeat(3,minmax(0,1fr))}.journal-paper{padding:9px}.journal-paper th{width:90px}.journal-paper td,.journal-paper th{padding:7px 5px}}
+@media(max-width:430px){.journal-personnel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.journal-paper{border:0;padding:0}.journal-paper td,.journal-paper th{border:1px solid #444}}
+</style></head><body><h2>${esc(CONFIG[page].title)}</h2><p>출력일 ${today()} · ${rows.length}건</p><table><thead><tr>${matrix[0].map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${matrix.slice(1).map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`;const w=window.open('','_blank');if(!w)throw Error('인쇄 창이 차단되었습니다. 팝업을 허용해 주세요.');w.document.write(html);w.document.close();return}if(format==='xlsx'){if(!window.XLSX)throw Error('XLSX 도구를 읽지 못했습니다. 인터넷 연결을 확인하세요.');const sheet=XLSX.utils.aoa_to_sheet(matrix);sheet['!cols']=matrix[0].map(()=>({wch:17}));const book=XLSX.utils.book_new();XLSX.utils.book_append_sheet(book,sheet,'목록');XLSX.writeFile(book,name+'.xlsx');return}downloadBlob('\uFEFF'+matrix.map(r=>r.map(csvCell).join(',')).join('\r\n'),name+'.csv','text/csv;charset=utf-8')}
+async function backup(){const payload={version:1,exportedAt:now(),records:{}};for(const key of ['inbound','outbound','cleaning','processing','journal','overtime','holiday','lots','settings'])payload.records[key]=await all(key);const files=await all('files');payload.files=[];for(const f of files){const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(f.blob)});payload.files.push({id:f.id,name:f.name,mime:f.mime,size:f.size,createdAt:f.createdAt,data})}downloadBlob(JSON.stringify(payload),`KC에코텍_전체백업_${today()}.json`,'application/json');toast('백업 파일을 저장했습니다.')}
+async function restore(file){if(!file)return;const data=JSON.parse(await file.text());if(data.version!==1||!data.records||!Array.isArray(data.files))throw Error('지원하지 않는 백업 형식입니다.');if(!confirm('기존 데이터를 모두 지우고 백업 파일로 복원합니다. 계속하시겠습니까?'))return;const stores=['inbound','outbound','cleaning','processing','journal','overtime','holiday','lots','settings','files'];const t=db.transaction(stores,'readwrite');for(const key of stores)t.objectStore(key).clear();for(const key of stores.filter(x=>x!=='files'))for(const r of data.records[key]||[])t.objectStore(key).put(r);for(const f of data.files){const [prefix,b64]=f.data.split(',');const binary=atob(b64),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);t.objectStore('files').put({id:f.id,name:f.name,mime:f.mime,size:f.size,createdAt:f.createdAt,blob:new Blob([bytes],{type:f.mime})})}await doneTx(t);toast('복원했습니다.');await render()}
+async function logoSet(file){if(!file)return;if(!/image\/(jpeg|png)/.test(file.type))throw Error('JPG 또는 PNG만 등록할 수 있습니다.');if(file.size>4*1024*1024)throw Error('로고 파일은 4MB 이하로 선택하세요.');const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file)});await put('settings',{key:'logo',value:data});loadLogo();toast('회사 로고를 저장했습니다.')}
+async function loadLogo(){const data=(await get('settings','logo'))?.value;$('#logoMark').innerHTML=data?`<img src="${esc(data)}" alt="회사 로고">`:'KC'}
+async function settingsPage(){
+ const companies=(await get('settings','companies'))?.value||[];
+ const details=(await get('settings','companyDetails'))?.value||{};
+ const employees=(await get('settings','employees'))?.value||[];
+ const chief=(await get('settings','chiefStamp'))?.value||'',director=(await get('settings','directorStamp'))?.value||'';
+ $('#view').innerHTML=`<section class="panel">${pageHeader('회사 로고')}<div class="grid"><div class="field"><label>회사 로고 JPG / PNG</label><input id="logoUpload" type="file" accept="image/jpeg,image/png"></div></div></section>
+ <section class="panel">${pageHeader('업체 관리')}<div class="grid" style="margin-bottom:14px">
+ ${input('newCompany','업체명','','text','placeholder="업체명"')}
+ ${input('newBizNo','사업자번호','','text','placeholder="000-00-00000"')}
+ ${input('newPhone','전화번호','','tel','placeholder="전화번호"')}
+ <div class="field wide"><label for="f_newMemo">메모</label><textarea id="f_newMemo" name="newMemo" placeholder="업체 관련 메모"></textarea></div>
+ </div><div class="actions" style="margin-bottom:16px"><button class="btn primary" data-action="addCompany">업체 등록</button><button class="btn" data-action="cancelCompanyEdit" id="cancelCompanyEdit" style="display:none">수정 취소</button></div>
+ <details class="company-fold"><summary>| 업체목록보기 (${companies.length}개)</summary><div class="scroll" style="margin-top:12px"><table class="data"><thead><tr><th>업체명</th><th>사업자번호</th><th>전화번호</th><th>메모</th><th>관리</th></tr></thead><tbody>${companies.map((c,i)=>{const d=details[c]||{};return `<tr><td>${esc(c)}</td><td>${esc(d.bizNo||'')}</td><td>${esc(d.phone||'')}</td><td>${esc(d.memo||'')}</td><td><button class="btn sm" data-editcompany="${i}">수정</button> <button class="btn sm danger" data-remcompany="${i}">삭제</button></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">등록한 업체가 없습니다.</td></tr>'}</tbody></table></div></details></section>
+ <section class="panel">${pageHeader('직원 등록')}<div class="actions"><input class="input" id="newEmployeeName" placeholder="직원 이름" maxlength="60" aria-label="직원 이름"><button class="btn primary" data-action="addEmployee">직원 등록</button></div>
+ <details class="company-fold" style="margin-top:15px"><summary>| 직원목록보기 (${employees.length}명)</summary><div class="scroll employee-table"><table class="data"><thead><tr><th>직원 이름</th><th>관리</th></tr></thead><tbody>${employees.map((name,i)=>`<tr><td>${esc(name)}</td><td><button class="btn sm" data-editemployee="${i}">이름 수정</button> <button class="btn sm danger" data-rememployee="${i}">삭제</button></td></tr>`).join('')||'<tr><td colspan="2" class="empty">등록된 직원이 없습니다.</td></tr>'}</tbody></table></div></details><p class="hint">등록한 직원은 작업일지의 야근·특근 근무자 선택 및 주간 출결 이름 선택에 사용됩니다. 기존 작업일지는 유지됩니다.</p></section>
+ <section class="panel">${pageHeader('작업일지 확인 도장 / 서명')}<div class="grid">
+ <div class="field"><label>부장 확인 이미지</label><div class="signature-preview">${chief?`<img src="${esc(chief)}" alt="부장 서명">`:'미등록'}</div><input type="file" id="chiefStampUpload" accept="image/jpeg,image/png"><button class="btn sm" data-remstamp="chiefStamp">등록 이미지 삭제</button></div>
+ <div class="field"><label>상무 확인 이미지</label><div class="signature-preview">${director?`<img src="${esc(director)}" alt="상무 서명">`:'미등록'}</div><input type="file" id="directorStampUpload" accept="image/jpeg,image/png"><button class="btn sm" data-remstamp="directorStamp">등록 이미지 삭제</button></div>
+ </div><p class="hint">작업일지에서 확인란을 체크한 경우에만 이미지가 표시됩니다. 이미지 등록만으로 결재가 승인되는 것은 아닙니다.</p></section>
+ <section class="panel">${pageHeader('데이터 보관')}<div class="notice">이 버전은 현재 브라우저에 데이터를 저장합니다. 다른 기기와 자동 공유되지 않으며, 브라우저 데이터 삭제 시 기록이 사라질 수 있습니다. 반드시 정기적으로 전체 백업을 진행하세요. 대용량 첨부 및 10년 이상 운영은 중앙 서버·데이터베이스 구축이 필요합니다.</div><div class="actions"><button class="btn primary" data-action="backup">전체 백업 (첨부 포함)</button><label class="btn" style="cursor:pointer">백업 복원<input id="restoreInput" type="file" accept="application/json,.json" style="display:none"></label></div></section>`;
+}
+let editingCompany=null;
+async function editCompany(i){const companies=(await get('settings','companies'))?.value||[];const name=companies[i];if(!name)return;const details=(await get('settings','companyDetails'))?.value||{};const d=details[name]||{};editingCompany=name;$('#f_newCompany').value=name;$('#f_newCompany').readOnly=true;$('#f_newBizNo').value=d.bizNo||'';$('#f_newPhone').value=d.phone||'';$('#f_newMemo').value=d.memo||'';const btn=document.querySelector('[data-action="addCompany"]');btn.textContent='업체 수정 저장';$('#cancelCompanyEdit').style.display='';$('#f_newBizNo').focus();}
+async function cancelCompanyEdit(){editingCompany=null;await settingsPage()}
+async function addCompany(){const name=$('#f_newCompany').value.trim(),bizNo=$('#f_newBizNo').value.trim(),phone=$('#f_newPhone').value.trim(),memo=$('#f_newMemo').value.trim();if(!name)throw Error('업체명을 입력하세요.');const companies=(await get('settings','companies'))?.value||[],details=(await get('settings','companyDetails'))?.value||{};if(!editingCompany&&companies.includes(name))throw Error('이미 등록된 업체입니다.');if(editingCompany&&editingCompany!==name)throw Error('업체명은 기존 입출고 내역과 연결되어 있어 수정할 수 없습니다.');const newCompanies=editingCompany?companies:[...companies,name].sort((a,b)=>a.localeCompare(b,'ko'));details[name]={bizNo,phone,memo};const t=db.transaction('settings','readwrite');t.objectStore('settings').put({key:'companies',value:newCompanies});t.objectStore('settings').put({key:'companyDetails',value:details});await doneTx(t);editingCompany=null;await render();toast('업체 정보를 저장했습니다.');}
+async function removeCompany(i){const companies=(await get('settings','companies'))?.value||[],name=companies[i];if(!name)return;if(!confirm('업체 목록에서 제거하시겠습니까? 기존 입출고 기록은 유지됩니다.'))return;const details=(await get('settings','companyDetails'))?.value||{};delete details[name];companies.splice(i,1);const t=db.transaction('settings','readwrite');t.objectStore('settings').put({key:'companies',value:companies});t.objectStore('settings').put({key:'companyDetails',value:details});await doneTx(t);editingCompany=null;await render();}
+async function addEmployee(){
+ const input=$('#newEmployeeName'),name=input?.value.trim();if(!name)throw Error('직원 이름을 입력하세요.');
+ const names=(await get('settings','employees'))?.value||[];
+ if(names.includes(name))throw Error('이미 등록된 직원입니다.');
+ if(names.length>=500)throw Error('직원 등록은 최대 500명까지 가능합니다.');
+ names.push(name);names.sort((a,b)=>a.localeCompare(b,'ko'));
+ await put('settings',{key:'employees',value:names});await settingsPage();toast('직원을 등록했습니다.');
+}
+async function editEmployee(i){
+ const names=(await get('settings','employees'))?.value||[];const old=names[i];if(!old)return;
+ const proposed=prompt('변경할 직원 이름',old);if(proposed===null)return;
+ const next=proposed.trim();if(!next)throw Error('직원 이름을 입력하세요.');
+ if(next!==old&&names.includes(next))throw Error('이미 등록된 직원입니다.');
+ names[i]=next;names.sort((a,b)=>a.localeCompare(b,'ko'));
+ await put('settings',{key:'employees',value:names});await settingsPage();toast('직원 이름을 수정했습니다. 기존 일지는 변경되지 않습니다.');
+}
+async function removeEmployee(i){
+ const names=(await get('settings','employees'))?.value||[];if(!names[i])return;
+ if(!confirm(`직원 목록에서 ${names[i]}님을 삭제하시겠습니까? 기존 작업일지는 유지됩니다.`))return;
+ names.splice(i,1);await put('settings',{key:'employees',value:names});await settingsPage();toast('직원 목록에서 삭제했습니다.');
+}
+function syncRosterChecks(){
+ const input=$('#journalWorkerNames');if(!input)return;
+ const selected=parseWorkers(input.value);
+ document.querySelectorAll('.roster-check').forEach(box=>box.checked=selected.includes(box.value));
+}
+async function actionsClick(e){const button=e.target.closest('[data-nav],[data-new],[data-detail],[data-open],[data-action],[data-edit],[data-delete],[data-remdetail],[data-file],[data-remcompany],[data-editcompany],[data-home-in],[data-printjournal],[data-remstamp],[data-editemployee],[data-rememployee]');if(!button)return;try{if(button.dataset.action==='addAttendance'){const rows=$('#attendanceRows');if(rows){if(rows.children.length>=20)throw Error('최대 20명까지 입력할 수 있습니다.');rows.insertAdjacentHTML('beforeend',attendanceRow());refreshAttendance();}return}if(button.dataset.action==='removeAttendance'){button.closest('.attendance-row')?.remove();refreshAttendance();return}if(button.dataset.printjournal){const r=await get('journal',button.dataset.printjournal);if(r)await printJournal(r);return}if(button.dataset.editemployee!==undefined){await editEmployee(Number(button.dataset.editemployee));return}if(button.dataset.rememployee!==undefined){await removeEmployee(Number(button.dataset.rememployee));return}if(button.dataset.remstamp){await removeStamp(button.dataset.remstamp);return}if(button.dataset.nav){navTo(button.dataset.nav);return}if(button.dataset.new){await openForm(button.dataset.new);return}if(button.dataset.homeIn){await viewEntry('inbound',button.dataset.homeIn);return}if(button.dataset.file){await openFile(button.dataset.file);return}if(button.dataset.remcompany!==undefined){await removeCompany(Number(button.dataset.remcompany));return}if(button.dataset.editcompany!==undefined){await editCompany(Number(button.dataset.editcompany));return}if(button.dataset.detail||button.dataset.open){const rid=button.dataset.detail||button.dataset.open;if(page==='stock'){const lot=await get('lots',rid);if(lot)await viewEntry('inbound',lot.id)}else await viewEntry(page,rid);return}if(button.dataset.edit){const [t,id]=button.dataset.edit.split(':');const old=await get(t,id);await openForm(t,old);return}if(button.dataset.delete){const [t,id]=button.dataset.delete.split(':');await deleteEntry(t,id);return}if(button.dataset.remdetail!==undefined){currentImport.splice(Number(button.dataset.remdetail),1);detailTable();return}const a=button.dataset.action;if(!a)return;switch(a){case'close':closeModal();break;case'search':currentFilters=filterValues();pageIndex=0;selectedIds.clear();await tableRender();break;case'reset':currentFilters={};pageIndex=0;selectedIds.clear();await render();break;case'prev':pageIndex=Math.max(0,pageIndex-1);await tableRender();break;case'next':pageIndex++;await tableRender();break;case'csv':await exportRows('csv');break;case'xlsx':await exportRows('xlsx');break;case'dateXlsx':await exportDatedXlsx();break;case'print':await exportRows('print');break;case'checked':await exportRows('print',true);break;case'detailPrev':detailPage=Math.max(0,detailPage-1);detailTable();break;case'detailNext':detailPage++;detailTable();break;case'clearDetail':if(confirm('세부내역을 모두 비우시겠습니까?')){currentImport=[];detailTable()}break;case'pasteDetail':openPasteOverlay();break;case'applyPaste':savePasteRows();break;case'cancelPaste':cancelPaste();break;case'backup':await backup();break;case'addCompany':await addCompany();break;case'addEmployee':await addEmployee();break;case'cancelCompanyEdit':await cancelCompanyEdit();break;}}
+catch(err){console.error(err);alert(err.message||'처리 중 오류가 발생했습니다.')}}
+window.addEventListener('click',actionsClick);
+window.addEventListener('change',async e=>{try{if(e.target.id==='logoUpload')await logoSet(e.target.files[0]);if(e.target.id==='chiefStampUpload')await saveStamp(e.target.files[0],'chiefStamp');if(e.target.id==='directorStampUpload')await saveStamp(e.target.files[0],'directorStamp');if(['f_startTime','f_endTime','f_workType'].includes(e.target.id)){updateJournalStats();}if(e.target.classList.contains('attendance-type'))updateJournalStats();if(e.target.classList.contains('roster-check')){const input=$('#journalWorkerNames');if(input){const names=parseWorkers(input.value);if(e.target.checked){if(!names.includes(e.target.value))names.push(e.target.value)}else{const index=names.indexOf(e.target.value);if(index>=0)names.splice(index,1)}if(names.length>20){e.target.checked=false;throw Error('근무자는 최대 20명까지 선택할 수 있습니다.')}input.value=names.join(', ');updateJournalStats();}}if(e.target.id==='restoreInput')await restore(e.target.files[0]);if(e.target.id==='lotSelect')await lotLabel();if(e.target.id==='checkAll'){$$('.rowcheck').forEach(x=>{x.checked=e.target.checked;if(x.checked)selectedIds.add(x.dataset.id);else selectedIds.delete(x.dataset.id)})}if(e.target.classList.contains('rowcheck')){if(e.target.checked)selectedIds.add(e.target.dataset.id);else selectedIds.delete(e.target.dataset.id)}}catch(err){console.error(err);alert(err.message)}});
+window.addEventListener('input',e=>{if(e.target.classList.contains('journal-person')||['f_startTime','f_endTime'].includes(e.target.id)){if(e.target.id==='journalWorkerNames')syncRosterChecks();updateJournalStats();}if(e.target.classList.contains('attendance-name')||e.target.classList.contains('attendance-reason'))refreshAttendance();if(e.target.classList.contains('detailcell'))currentImport[Number(e.target.dataset.i)][Number(e.target.dataset.k)]=e.target.value;if(e.target.id==='f_worker'){const count=$('#f_workerCount');if(count)count.value=parseWorkers(e.target.value).length}});
+window.addEventListener('submit',async e=>{if(e.target.id!=='entryForm')return;e.preventDefault();const btn=e.target.querySelector('[type=submit]');try{await saveEntry(e.target)}catch(err){console.error(err);alert(err.message||'저장 실패')}});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modalRoot').innerHTML){if(savedModalHTML)cancelPaste();else closeModal()}});
+$('#backupQuick').addEventListener('click',()=>backup().catch(e=>alert(e.message)));
+(async()=>{try{db=await openDB();await loadLogo();await render()}catch(err){console.error(err);$('#view').innerHTML=`<div class="notice error">데이터베이스를 열 수 없습니다. HTTPS 사이트 또는 일반 브라우저에서 실행해 주세요. ${esc(err.message)}</div>`}})();
+</script></body></html>
